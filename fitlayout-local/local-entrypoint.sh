@@ -29,4 +29,10 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$RUN_CONF"
 
 service nginx start
+# The runnable jar refuses to start when the runtime has already been extracted
+# (e.g. on a container restart), so always start with a fresh extraction.
+if [ -n "${WLP_JAR_EXTRACT_DIR}" ]; then
+    rm -rf "${WLP_JAR_EXTRACT_DIR}/wlp"
+fi
+
 exec java "${JAVA_PROPS[@]}" -Dhttp.port=${PORT} -jar ${BUNDLE}

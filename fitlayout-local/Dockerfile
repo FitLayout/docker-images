@@ -19,6 +19,8 @@ COPY ./nginx.conf /etc/nginx/sites-available/default
 
 # Copy the browser app
 COPY --from=build-stage /app/dist /var/www/html/browser
+# No identity provider in the local mode: disable the login in the browser app
+RUN echo '{ "auth": null }' > /var/www/html/browser/auth-config.json
 
 # FitLayout config used for CLI
 COPY ./config-local.properties ${DEPLOYMENT_DIR}

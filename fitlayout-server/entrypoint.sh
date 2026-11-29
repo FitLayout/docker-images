@@ -28,5 +28,11 @@ while IFS= read -r line || [ -n "$line" ]; do
     JAVA_PROPS+=("-D${key}=${val}")
 done < "$RUN_CONF"
 
+# The runnable jar refuses to start when the runtime has already been extracted
+# (e.g. on a container restart), so always start with a fresh extraction.
+if [ -n "${WLP_JAR_EXTRACT_DIR}" ]; then
+    rm -rf "${WLP_JAR_EXTRACT_DIR}/wlp"
+fi
+
 # Liberty listens on localhost only by default, listen on all interfaces instead (http.host is a variable in server.xml)
 exec java "${JAVA_PROPS[@]}" -Dhttp.port=${PORT} -Dhttp.host='*' -jar ${BUNDLE}

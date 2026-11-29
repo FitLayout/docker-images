@@ -38,7 +38,16 @@
   "roles": {
     "realm": [
       { "name": "user", "description": "Regular FitLayout user (assigned on registration)" },
-      { "name": "admin", "description": "FitLayout administrator" },
+      {
+        "name": "admin",
+        "description": "FitLayout administrator (can also manage users and view login events of the realm)",
+        "composite": true,
+        "composites": {
+          "client": {
+            "realm-management": ["view-realm", "view-users", "query-users", "query-groups", "manage-users", "view-events"]
+          }
+        }
+      },
       { "name": "offline_access", "description": "${role_offline-access}" },
       { "name": "uma_authorization", "description": "${role_uma_authorization}" },
       {
