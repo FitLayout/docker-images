@@ -15,6 +15,9 @@ cp ../fitlayout-puppeteer/package*.json files
 
 # Create docker image
 docker build -t fitlayout/fitlayout-core .
+RESULT=$?
 
 # Clean up
 rm -rf files
+
+exit $RESULT

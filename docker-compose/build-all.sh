@@ -1,3 +1,7 @@
+#!/bin/sh
+# Stop on the first failed image build
+set -e
+
 WD="`pwd`"
 
 if [ "$1" = "--with-core" ]; then

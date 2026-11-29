@@ -73,7 +73,7 @@ host, change all of them consistently:
 ```bash
 git clone https://github.com/FitLayout/docker-images.git
 cd docker-images
-git submodule update --init
+git submodule update --init --recursive
 cd docker-compose
 ```
 
@@ -188,7 +188,7 @@ Run the steps in the `docker-compose` directory.
    ```bash
    git pull
    git submodule sync
-   git submodule update --init
+   git submodule update --init --recursive
    rm -rf ../AuthGUI ../jwt-auth-microservice
    ```
 
@@ -269,7 +269,7 @@ Run the steps in the `docker-compose` directory.
 To return to the previous version:
 
 1. Check out the previous commit of this repository
-   (`git checkout <commit> && git submodule update --init`).
+   (`git checkout <commit> && git submodule update --init --recursive`).
 2. Rebuild the images.
 3. Remove the `mp.jwt.verify.issuer` line from the server configuration.
 4. Run `docker compose up -d --remove-orphans`.
@@ -281,7 +281,7 @@ user names.
 
 ## Maintenance
 
-* **Update:** run `git pull && git submodule update --init`, rebuild the images
+* **Update:** run `git pull && git submodule update --init --recursive`, rebuild the images
   (`./build-all.sh --with-core`) and run `docker compose up -d`.
 * **Keycloak upgrade:** back up the `fitlayout-keycloakdb` volume, change the image tag in
   `docker-compose.yml` and run `docker compose up -d keycloak`. Keycloak migrates the
