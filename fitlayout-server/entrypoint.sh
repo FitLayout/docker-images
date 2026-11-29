@@ -28,5 +28,5 @@ while IFS= read -r line || [ -n "$line" ]; do
     JAVA_PROPS+=("-D${key}=${val}")
 done < "$RUN_CONF"
 
-# Liberty listens on localhost only by default, listen on all interfaces instead
-exec java "${JAVA_PROPS[@]}" -Dhttp.port=${PORT} -DdefaultHostName="*" -jar ${BUNDLE}
+# Liberty listens on localhost only by default, listen on all interfaces instead (http.host is a variable in server.xml)
+exec java "${JAVA_PROPS[@]}" -Dhttp.port=${PORT} -Dhttp.host='*' -jar ${BUNDLE}
