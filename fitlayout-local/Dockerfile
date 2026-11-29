@@ -1,4 +1,4 @@
-FROM node:lts-alpine as build-stage
+FROM node:lts-alpine AS build-stage
 WORKDIR /app
 COPY app/package*.json ./
 RUN npm install
@@ -12,7 +12,8 @@ ENV PORT=8401
 
 # Install nginx
 RUN apt-get update \
-&& DEBIAN_FRONTEND=noninteractive apt-get -y install nginx
+&& DEBIAN_FRONTEND=noninteractive apt-get -y install nginx \
+&& rm -rf /var/lib/apt/lists/*
 
 COPY ./nginx.conf /etc/nginx/sites-available/default
 

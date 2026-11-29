@@ -11,4 +11,4 @@ COPY ./entrypoint.sh /
 ENTRYPOINT ["/entrypoint.sh"]
 WORKDIR ${DEPLOYMENT_DIR}
 EXPOSE ${PORT}
-HEALTHCHECK --interval=1m CMD curl --fail http://localhost:8400/api/repository/status || exit 1
+HEALTHCHECK --interval=1m CMD curl --fail http://localhost:${PORT}/api/repository/status || exit 1

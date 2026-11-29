@@ -1,6 +1,6 @@
 WD="`pwd`"
 
-if [ $1 = "--with-core" ]; then
+if [ "$1" = "--with-core" ]; then
     cd ../fitlayout-core
     ./build.sh
     cd $WD

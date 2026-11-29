@@ -13,5 +13,20 @@ else
     cat $DEF_CONF >$RUN_CONF
 fi
 
+# Pass the properties to the JVM as system properties (-Dkey=value),
+# later occurrences of the same key override the earlier ones.
+JAVA_PROPS=()
+while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    line="${line#"${line%%[![:space:]]*}"}"
+    case "$line" in ''|'#'*|'!'*) continue ;; esac
+    [[ "$line" == *=* ]] || continue
+    key="${line%%=*}"
+    key="${key%"${key##*[![:space:]]}"}"
+    val="${line#*=}"
+    val="${val#"${val%%[![:space:]]*}"}"
+    JAVA_PROPS+=("-D${key}=${val}")
+done < "$RUN_CONF"
+
 service nginx start
-exec java -jar ${BUNDLE} --port ${PORT} --systemproperties $RUN_CONF
+exec java "${JAVA_PROPS[@]}" -Dhttp.port=${PORT} -jar ${BUNDLE}
