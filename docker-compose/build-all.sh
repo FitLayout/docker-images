@@ -13,11 +13,3 @@ cd $WD
 cd ../fitlayout-frontend
 ./build.sh
 cd $WD
-
-cd ../fitlayout-auth-server
-./build.sh
-cd $WD
-
-cd ../fitlayout-auth-gui
-./build.sh
-cd $WD

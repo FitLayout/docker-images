@@ -1,10 +1,8 @@
-version: "3"
 services:
     front-server:
         image: "nginx:stable-alpine"
         depends_on:
             - "certbot"
-            - "auth-gui"
             - "page-view"
             - "keycloak"
         ports:
@@ -28,31 +26,14 @@ services:
     backend-server:
         image: "fitlayout/fitlayout-server"
         depends_on:
-            - "auth-server"
+            - "keycloak"
         ports:
             - "8400:8400"
         volumes:
             - "/opt/config/fitlayout-server:/opt/config"
             - "/opt/config/fitlayout-server/browser-extensions:/opt/fitlayout-puppeteer/extensions"
-            - "/opt/shared/fitlayout-auth-server/publicKey.pem:/opt/jwtauth/publicKey.pem"
             - "flstorage:/opt/storage"
         container_name: "backend-server"
-        restart: "unless-stopped"
-    auth-server:
-        image: "fitlayout/fitlayout-auth-server"
-        ports:
-            - "8480:8080"
-        volumes:
-            - "/opt/config/fitlayout-auth-server:/opt/config"
-            - "/opt/shared/fitlayout-auth-server:/opt/shared"
-            - "authstorage:/opt/storage"
-        container_name: "auth-server"
-        restart: "unless-stopped"
-    auth-gui:
-        image: "fitlayout/fitlayout-auth-gui"
-        ports:
-            - "8460:80"
-        container_name: "auth-gui"
         restart: "unless-stopped"
     page-view:
         image: "fitlayout/fitlayout-frontend"
@@ -101,7 +82,5 @@ services:
 volumes:
     flstorage:
         name: "fitlayout-storage"
-    authstorage:
-        name: "fitlayout-authstorage"
     keycloakdb:
         name: "fitlayout-keycloakdb"
