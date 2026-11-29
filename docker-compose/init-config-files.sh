@@ -13,6 +13,8 @@
 #       extensions/ # browser extensions to be installed
 #     /fitlayout-auth-server
 #       microprofile-config.properties # auth server properties
+#     /keycloak
+#       keycloak.env # Keycloak and its database settings (passwords generated)
 #   /shared
 #     /fitlayout-auth-server  # for shared keys
 
@@ -39,6 +41,17 @@ mkdir /opt/config/fitlayout-auth-server
 chmod a+rx /opt/config/fitlayout-server
 cp "$CONF/auth-server-config.properties" /opt/config/fitlayout-auth-server/microprofile-config.properties
 chmod a+r /opt/config/fitlayout-auth-server/microprofile-config.properties
+
+mkdir /opt/config/keycloak
+chmod 700 /opt/config/keycloak
+DBPASS=`openssl rand -hex 24`
+ADMINPASS=`openssl rand -hex 12`
+sed -e "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$DBPASS/" \
+    -e "s/^KC_DB_PASSWORD=.*/KC_DB_PASSWORD=$DBPASS/" \
+    -e "s/^KC_BOOTSTRAP_ADMIN_PASSWORD=.*/KC_BOOTSTRAP_ADMIN_PASSWORD=$ADMINPASS/" \
+    "$CONF/keycloak.env" > /opt/config/keycloak/keycloak.env
+chmod 600 /opt/config/keycloak/keycloak.env
+echo "Keycloak temporary admin password: $ADMINPASS (also stored in /opt/config/keycloak/keycloak.env)"
 
 mkdir /opt/shared
 chmod a+rx /opt/shared

@@ -6,6 +6,7 @@ services:
             - "certbot"
             - "auth-gui"
             - "page-view"
+            - "keycloak"
         ports:
             - "80:80"
             - "443:443"
@@ -59,8 +60,48 @@ services:
             - "8440:80"
         container_name: "page-view"
         restart: "unless-stopped"
+    keycloak-db:
+        image: "postgres:17-alpine"
+        env_file:
+            - "/opt/config/keycloak/keycloak.env"
+        environment:
+            POSTGRES_DB: "keycloak"
+            POSTGRES_USER: "keycloak"
+        volumes:
+            - "keycloakdb:/var/lib/postgresql/data"
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+        container_name: "keycloak-db"
+        restart: "unless-stopped"
+    keycloak:
+        image: "quay.io/keycloak/keycloak:26.8.2"
+        command: "start --import-realm"
+        depends_on:
+            keycloak-db:
+                condition: "service_healthy"
+        env_file:
+            - "/opt/config/keycloak/keycloak.env"
+        environment:
+            KC_DB: "postgres"
+            KC_DB_URL: "jdbc:postgresql://keycloak-db:5432/keycloak"
+            KC_DB_USERNAME: "keycloak"
+            KC_HTTP_ENABLED: "true"
+            KC_HTTP_RELATIVE_PATH: "/idp"
+            KC_PROXY_HEADERS: "xforwarded"
+            KC_HEALTH_ENABLED: "true"
+        ports:
+            - "127.0.0.1:8420:8080"
+        volumes:
+            - "./keycloak/fitlayout-realm.json:/opt/keycloak/data/import/fitlayout-realm.json:ro"
+        container_name: "keycloak"
+        restart: "unless-stopped"
 volumes:
     flstorage:
         name: "fitlayout-storage"
     authstorage:
         name: "fitlayout-authstorage"
+    keycloakdb:
+        name: "fitlayout-keycloakdb"
