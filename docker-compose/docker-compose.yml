@@ -29,10 +29,14 @@ services:
             - "keycloak"
         ports:
             - "8400:8400"
+        environment:
+            # outside of the server directory, which is deleted at every start
+            LOG_DIR: "/var/log/liberty"
         volumes:
             - "/opt/config/fitlayout-server:/opt/config"
             - "/opt/config/fitlayout-server/browser-extensions:/opt/fitlayout-puppeteer/extensions"
             - "flstorage:/opt/storage"
+            - "/opt/fitlayout-logs:/var/log/liberty"
         container_name: "backend-server"
         restart: "unless-stopped"
     page-view:
